@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>創業大課｜陪跑筆記</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold-deep: #8B6914;
+    --gold-mid: #B8923A;
+    --gold-light: #D4AF6B;
+    --gold-pale: #E8D5A3;
+    --gold-subtle: #F5EDDA;
+    --gold-muted: #FAF5EC;
+    --ink: #1A1508;
+    --ink-mid: #3D2E0A;
+    --ink-light: #6B5523;
+    --ink-muted: #9A7E48;
+    --white: #FEFCF7;
+    --border: rgba(180, 140, 60, 0.25);
+    --border-strong: rgba(180, 140, 60, 0.5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: #F0E8D0;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(212,175,107,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(139,105,20,0.1) 0%, transparent 50%);
+    min-height: 100vh;
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--ink);
+    padding: 0 0 80px;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: linear-gradient(135deg, #1A1508 0%, #2D1F05 40%, #1A1508 100%);
+    padding: 48px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      rgba(212,175,107,0.03) 30px,
+      rgba(212,175,107,0.03) 31px
+    );
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  }
+  .brand-line {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    color: var(--gold-mid);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .site-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold-pale);
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .site-subtitle {
+    font-size: 13px;
+    color: var(--gold-mid);
+    letter-spacing: 0.15em;
+  }
+  .gold-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0 0;
+  }
+  .gold-ornament span {
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, var(--gold-light));
+  }
+  .gold-ornament span:last-child {
+    background: linear-gradient(90deg, var(--gold-light), transparent);
+  }
+  .gold-ornament em {
+    font-style: normal;
+    color: var(--gold-light);
+    font-size: 16px;
+  }
+
+  /* ── VIDEO BANNER ── */
+  .video-banner {
+    background: linear-gradient(135deg, #2D1F05, #1A1508);
+    border-top: 1px solid rgba(212,175,107,0.15);
+    border-bottom: 1px solid rgba(212,175,107,0.15);
+    padding: 14px 40px;
+    text-align: center;
+  }
+  .video-banner a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .video-banner a:hover { color: var(--gold-pale); }
+  .video-icon {
+    width: 20px; height: 20px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .video-icon::after {
+    content: '';
+    width: 0; height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 6px solid currentColor;
+    margin-left: 2px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── STUDENT SECTION ── */
+  .student-section {
+    margin-top: 48px;
+  }
+  .student-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .student-number {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--gold-pale);
+    line-height: 1;
+    opacity: 0.4;
+    flex-shrink: 0;
+  }
+  .student-meta { flex: 1; }
+  .student-tag {
+    display: inline-block;
+    background: var(--gold-deep);
+    color: var(--gold-subtle);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+  }
+  .student-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+  }
+  .student-desc {
+    font-size: 13px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* ── CONTEXT BOX ── */
+  .context-box {
+    background: rgba(255,252,245,0.7);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold-light);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .context-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    color: var(--gold-deep);
+    margin-bottom: 8px;
+  }
+  .context-text {
+    font-size: 13.5px;
+    color: var(--ink-light);
+    line-height: 1.75;
+  }
+
+  /* ── INSIGHT CARD ── */
+  .insight-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .insight-card:hover { border-color: var(--border-strong); }
+  .insight-header {
+    background: linear-gradient(135deg, var(--gold-muted), rgba(250,245,236,0.5));
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .insight-icon {
+    width: 28px; height: 28px;
+    background: var(--gold-deep);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--gold-pale);
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 300;
+  }
+  .insight-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+  }
+  .insight-body {
+    padding: 18px 20px;
+  }
+
+  /* ── COACH QUOTE ── */
+  .coach-quote {
+    background: linear-gradient(135deg, #1A1508 0%, #2D1F05 100%);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .coach-quote::before {
+    content: '「';
+    position: absolute;
+    top: 8px; left: 14px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 36px;
+    color: var(--gold-deep);
+    line-height: 1;
+    opacity: 0.6;
+  }
+  .coach-quote p {
+    font-size: 14px;
+    color: var(--gold-pale);
+    line-height: 1.8;
+    padding-left: 12px;
+    font-style: italic;
+  }
+
+  /* ── ACTION LIST ── */
+  .action-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .action-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--gold-muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+  }
+  .action-num {
+    width: 22px; height: 22px;
+    background: var(--gold-deep);
+    color: var(--gold-pale);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .action-content {}
+  .action-main {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 3px;
+  }
+  .action-sub {
+    font-size: 12.5px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* ── KEY PRINCIPLE ── */
+  .principle-block {
+    border-left: 2px solid var(--gold-light);
+    padding: 10px 16px;
+    margin: 14px 0;
+    background: rgba(255,252,245,0.5);
+  }
+  .principle-text {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.8;
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  }
+  .section-divider span {
+    color: var(--gold-mid);
+    font-size: 16px;
+  }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    margin-top: 60px;
+    padding: 32px 40px;
+    background: linear-gradient(135deg, #1A1508, #2D1F05);
+    text-align: center;
+  }
+  .footer-brand {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14px;
+    color: var(--gold-mid);
+    letter-spacing: 0.15em;
+    margin-bottom: 6px;
+  }
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(180,140,60,0.5);
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 600px) {
+    .site-header { padding: 36px 20px 32px; }
+    .site-title { font-size: 22px; }
+    .main-wrap { padding: 0 16px; }
+    .student-number { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="brand-line">阿金！人生進化中 · 創業大課</div>
+  <h1 class="site-title">商業陪跑筆記</h1>
+  <p class="site-subtitle">第 4/10 場 第一次 · 導師洞察與行動指引</p>
+  <div class="gold-ornament">
+    <span></span>
+    <em>◆</em>
+    <span></span>
+  </div>
+</header>
+
+<!-- VIDEO LINK -->
+<div class="video-banner">
+  <a href="#" target="_blank">
+    <span class="video-icon"></span>
+    點此觀看本場完整陪跑影片回放（連結待補）
+  </a>
+</div>
+
+<div class="main-wrap">
+
+  <!-- ══════════════════════════════════
+       STUDENT 01 · 詹淑珠
+  ══════════════════════════════════ -->
+  <section class="student-section">
+    <div class="student-header">
+      <div class="student-number">01</div>
+      <div class="student-meta">
+        <span class="student-tag">本場學員</span>
+        <div class="student-name">詹淑珠 ── 水中運動指導及教練培訓</div>
+        <div class="student-desc">深耕水中運動領域，同時提供健身與復健類水中課程，並以培訓教練為主要商業模式，目標透過培育更多教練擴大市場規模。</div>
+      </div>
+    </div>
+
+    <div class="context-box">
+      <div class="context-label">▸ 本次提問核心</div>
+      <p class="context-text">課程同時涵蓋水中健身與水中復健，定位模糊；培訓出去的教練缺乏市場方向，難以實際賺錢；以及如何吸引企業贊助水中馬拉松活動。</p>
+    </div>
+
+    <!-- INSIGHT 1 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">一</div>
+        <div class="insight-title">你是水中健身還是水中復健？定位不清，什麼人都吸引不到</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>如果你什麼課程都有，每一個人對你課程的理解就會是「都不知道」。你是水中健身，你吸引的是想強健身體的人；你是水中復健，你吸引的是身體有問題的人——這是完全不同的兩群人。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">定位的核心邏輯是「解決誰的問題」。你同時提供健身與復健，進來的學員心態不同、需求不同，你的行銷語言也會完全打架。先選一個主軸，讓市場對你建立清晰的認知，才有辦法累積口碑和轉介紹。</p>
+        </div>
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-num">✓</div>
+            <div class="action-content">
+              <div class="action-main">明確選定主要服務對象</div>
+              <div class="action-sub">在水中健身（想更健康的人）與水中復健（身體有問題的人）之間選定主軸，所有對外溝通、課程設計、行銷語言都以此為核心。</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- INSIGHT 2 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">二</div>
+        <div class="insight-title">培訓教練卻沒給市場方向，等於讓他們學了技術、不知道如何賺錢</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>你把技術給他們了，但如果沒有清楚讓他們知道市場方向——解決誰的問題——他們出去之後就不知道怎麼賺錢，你就沒辦法達到你要的市場擴大。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">你的商業模式是靠培訓教練來擴大市場覆蓋。但教練出去之後能不能活下去，決定了你的模式能不能跑起來。你要在培訓課程裡，除了教技術，也明確教「如何定位、如何找到客人、如何賺到錢」。你自己定位清楚了，才有辦法把這套邏輯傳下去。</p>
+        </div>
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-num">✓</div>
+            <div class="action-content">
+              <div class="action-main">在培訓課程中加入市場定位模組</div>
+              <div class="action-sub">讓教練在結業時不只拿到技術，也知道自己要服務什麼族群、如何找到第一批客人、如何定價。技術加上商業方向，才是完整的培訓。</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- INSIGHT 3 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">三</div>
+        <div class="insight-title">拉贊助的核心問題：贊助商在意的從來不是你的活動，而是他能得到什麼</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>他們贊助你之後能獲得什麼？你說要幫贊助商打造幸福企業的形象，那你要說的是——他們拿出這筆錢，能換到多少曝光、預估多少成交、多久驗收。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">贊助商的邏輯是投資報酬。你辦水中馬拉松這件事很有吸引力，能連結到醫療院所、補給品品牌、健身相關企業，但你必須把「贊助這件事對他們有什麼好處」量化出來，包含：品牌曝光的估算、現場接觸人次、後續追蹤驗收方式。你的想法很好，但停在想法層次，對方沒有辦法決定要不要給你錢。</p>
+        </div>
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-num">✓</div>
+            <div class="action-content">
+              <div class="action-main">用 AI 建立第一版贊助提案</div>
+              <div class="action-sub">請 AI 幫你分析：如果對方贊助，如何幫助其品牌曝光、預估能接觸多少潛在客戶、活動結束後如何驗收成效。把這些整理成一份提案初稿，帶去和業主討論，確認對方的贊助意願與金額。</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="section-divider"><span>◆</span></div>
+
+  <!-- ══════════════════════════════════
+       STUDENT 02 · 潘岱(艹眞)
+  ══════════════════════════════════ -->
+  <section class="student-section">
+    <div class="student-header">
+      <div class="student-number">02</div>
+      <div class="student-meta">
+        <span class="student-tag">本場學員</span>
+        <div class="student-name">潘岱(艹眞) ── 室內裝修鋁框門設計安裝</div>
+        <div class="student-desc">專業鋁框門設計安裝業者，目前主要服務室內設計師（B2B），有能力直接服務一般住家（2C），但營收成長遇到瓶頸，同時思考開發代銷與建設公司等新客群。</div>
+      </div>
+    </div>
+
+    <div class="context-box">
+      <div class="context-label">▸ 本次提問核心</div>
+      <p class="context-text">營收卡住不知道如何突破；與終端客戶接觸機會少、難以直接成交 2C；以及是否應該開發代銷和建設公司等長週期新客群。</p>
+    </div>
+
+    <!-- INSIGHT 1 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">一</div>
+        <div class="insight-title">營收卡住的根本原因：你有能力服務 2C，但從來沒讓他們找到你</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>你說現場遇到屋主，不能直接接，但他們要推薦朋友的時候可以拿到你的聯絡。這就是一個節點要先改——你要讓自己能成交 2C。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">你的技術和口碑都在設計師圈子裡，但終端屋主根本不知道你存在。你需要建立一個讓 2C 能直接找到你、理解你價值的入口。最低成本的方式，是用短影音或圖文創造一張「數位名片」，讓屋主在看到你的內容時，就知道可以直接找你。</p>
+        </div>
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-num">✓</div>
+            <div class="action-content">
+              <div class="action-main">製作一支能成交 2C 的短影音或圖文</div>
+              <div class="action-sub">內容框架：我是誰、我做了什麼、以前專門做給設計師、現在也直接幫一般住家解決鋁框門的需求、你可能覺得價格和想像的不一樣、現在可以直接來服務你。讓這支內容像一張名片，設計師推薦朋友時可以直接轉發。</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- INSIGHT 2 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">二</div>
+        <div class="insight-title">你最好的商業模式是 B2C2B：讓 2C 成為你的業務員</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>以前你做 B2B 是你的信用狀，現在你的目標是做到 B2C2B——讓 2C 的屋主用完很滿意，反過來幫你推薦給下一個設計師。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">B2C2B 的邏輯是：你直接服務屋主，屋主體驗好了之後，成為你最有說服力的口碑來源，自動幫你拉回更多設計師的合作。這比你主動開發設計師更有效率，因為是屋主在幫你背書。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSIGHT 3 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">三</div>
+        <div class="insight-title">復購問題：辦設計師茶會，用現場體驗重新啟動合作關係</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>你舉辦一個設計師聚會，現場去展示你的產品——交期、品質、價格。讓他們親眼看到、親手摸到，這比你打電話拜訪還有效。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">設計師是你的核心客群，但關係要靠維繫才能持續。茶會的目的不是聯誼，是讓你在一個低壓力的場合，系統性地向老客戶展示你的最新產品和服務能力，重新讓他們有理由繼續推薦你。</p>
+        </div>
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-num">✓</div>
+            <div class="action-content">
+              <div class="action-main">規劃一場設計師體驗茶會</div>
+              <div class="action-sub">邀請既有合作設計師，現場展示交期保障、品質細節、最新款式與價格。讓對方帶著清晰的認知離開，下次遇到屋主需求時，第一個想到的就是你。</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- INSIGHT 4 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">四</div>
+        <div class="insight-title">代銷和建設公司：長週期、低毛利，現在不是你的優先項</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>代銷和建設公司在損益裡是長週期的，要到收到錢是更久的，毛利率還比較低。你產生利潤的地方是 2C——這才是你現在應該要做的事。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">新客群開發要選「回收快、毛利高」的方向，而不是規模大但回款慢的。代銷和建設公司的案子週期長、帳期長、議價空間少，在你現有規模下會拖累現金流。先把 2C 打穩，再用充裕的現金流去承接長週期的大客戶。</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="section-divider"><span>◆</span></div>
+
+  <!-- ══════════════════════════════════
+       STUDENT 03 · 理查
+  ══════════════════════════════════ -->
+  <section class="student-section">
+    <div class="student-header">
+      <div class="student-number">03</div>
+      <div class="student-meta">
+        <span class="student-tag">本場學員</span>
+        <div class="student-name">理查 ── 戶外體驗活動（登山）公司</div>
+        <div class="student-desc">以登山為主軸的戶外體驗活動業者，強調情緒價值與儀式感，正在經營 LINE 社群，試圖在同質性高的市場中建立差異化。</div>
+      </div>
+    </div>
+
+    <div class="context-box">
+      <div class="context-label">▸ 本次提問核心</div>
+      <p class="context-text">同質性高的市場中如何確認自己已做出差異化；以及如何讓參加者自發分享體驗，產生口碑擴散。</p>
+    </div>
+
+    <!-- INSIGHT 1 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">一</div>
+        <div class="insight-title">差異化已經存在，但它發生在體驗結束之後</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>你已經做出差異了。不一樣來自於體驗完你的產品之後——那個感受、那個收穫，是別人給不了的。問題不是你有沒有差異，是你有沒有讓這個差異被說出來。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">差異化不只是產品設計，更是客人參與後留在記憶裡的感受。你的登山活動有情緒價值、有儀式感，這是同質競品沒有的。但如果這些感受只停留在參與者心裡，沒有被表達出來，外面的人根本不知道你和別人有什麼不同。你的任務是建立一套機制，讓這些感受被說出來。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSIGHT 2 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">二</div>
+        <div class="insight-title">讓他們發 BA：你要給的不是獎勵，是發文的理由和素材</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>你可以說「發在社群會送本次旅遊照片」，或是你一直在群組裡發旅遊過程的照片——一群人在溪邊玩的笑容，這些才是他們發在社群的素材。他們發的，要是「參與你產品的體驗」。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">一般人不知道高質量的心得如何寫、如何拍。你要建立指標，讓他們有框架可以依循。同時你要主動提供素材——在群組裡持續發出過程照片、精彩片段，降低他們自己動手的門檻。有了素材，他們才有東西可以分享。</p>
+        </div>
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-num">1</div>
+            <div class="action-content">
+              <div class="action-main">在 LINE 群組持續投放活動照片和精彩片段</div>
+              <div class="action-sub">不等參與者自己截圖，主動在群組裡發出高品質的活動過程照、笑容、風景。讓他們拿到可以直接分享的素材，降低發文的摩擦力。</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-num">2</div>
+            <div class="action-content">
+              <div class="action-main">建立發文指標，給參與者心得框架</div>
+              <div class="action-sub">告訴他們發文可以寫什麼：這次挑戰了什麼、突破了什麼、最難忘的一個瞬間。有框架的人才知道怎麼下筆，不然多數人想分享卻不知道從何說起。</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-num">3</div>
+            <div class="action-content">
+              <div class="action-main">你自己先示範如何分享</div>
+              <div class="action-sub">從你自己開始，用你的帳號分享每一場活動的感受與收穫，帶出情緒價值的表達方式。你的示範，就是給參與者最好的模板。</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- INSIGHT 3 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">三</div>
+        <div class="insight-title">你分享的方式，決定了他們願不願意跟著分享</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>我們以為第一天無法攻山頂，但我們最後做到了。那晚在小木屋喝的啤酒，口感和感受讓我——這種話，才是讓別人想參加、想分享的東西。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">你分享體驗的語言要有畫面、有情緒、有轉折。不是「今天登山活動很順利」，而是「我們以為做不到，但最後做到了，那個瞬間的感覺是⋯⋯」。這種有情緒弧度的敘事，才能讓看到的人產生共鳴，想要親身體驗，也想要把自己的故事說出來。</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div><!-- end main-wrap -->
+
+<footer class="page-footer">
+  <div class="footer-brand">阿金！人生進化中 · 創業大課</div>
+  <div class="footer-copy">本筆記為商業陪跑課程學員專屬內容 · 請勿對外流傳</div>
+</footer>
+
+</body>
+</html>
